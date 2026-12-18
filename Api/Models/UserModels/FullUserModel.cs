@@ -23,7 +23,7 @@ public class FullUserModel(
     public string Email { get; } = email;
 
     public FullUserModel(UserDetails.Result r)
-        : this(r.UserName, r.DisplayName, r.AvatarUrl, r.Role.ToString().ToLower(), r.RealName, r.Email)
+        : this(r.UserName, r.DisplayName, r.AvatarHash, r.Role.ToString().ToLowerInvariant(), r.RealName, r.Email)
     {
     }
 }

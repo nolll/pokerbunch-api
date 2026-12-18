@@ -2,12 +2,5 @@ namespace Core.Services;
 
 public static class GravatarService
 {
-    public static string GetAvatarUrl(string email)
-    {
-        var hash = EncryptionService.GetMd5Hash(email);
-        const int size = 100;
-        const string defaultMode = "mp";
-
-        return $"https://gravatar.com/avatar/{hash}?s={size}&d={defaultMode}";
-    }
+    public static string GetAvatarHash(string email) => EncryptionService.GetMd5Hash(email);
 }

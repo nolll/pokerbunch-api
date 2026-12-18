@@ -16,10 +16,10 @@ public class UserModel(string userName, string displayName, string avatar)
     public string Avatar { get; } = avatar;
 
     public UserModel(UserDetails.Result r)
-        : this(r.UserName, r.DisplayName, r.AvatarUrl)
+        : this(r.UserName, r.DisplayName, r.AvatarHash)
     {
         UserName = r.UserName;
         DisplayName = r.DisplayName;
-        Avatar = r.AvatarUrl;
+        Avatar = r.AvatarHash;
     }
 }

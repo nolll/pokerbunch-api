@@ -17,8 +17,8 @@ public class PlayerModel
     [JsonPropertyName("userName")]
     public string? UserName { get; }
 
-    [JsonPropertyName("avatarUrl")]
-    public string AvatarUrl { get; }
+    [JsonPropertyName("avatarHash")]
+    public string AvatarHash { get; }
 
     [JsonPropertyName("bunchId")]
     public string Slug { get; }
@@ -33,18 +33,18 @@ public class PlayerModel
         Slug = r.Slug;
         UserId = r.UserId;
         UserName = r.UserName;
-        AvatarUrl = r.AvatarUrl;
+        AvatarHash = r.AvatarHash;
         Color = r.Color;
     }
 
     [JsonConstructor]
-    public PlayerModel(string id, string name, string userId, string userName, string avatarUrl, string slug, string color)
+    public PlayerModel(string id, string name, string userId, string userName, string avatarHash, string slug, string color)
     {
         Id = id;
         Name = name;
         UserId = userId;
         UserName = userName;
-        AvatarUrl = avatarUrl;
+        AvatarHash = avatarHash;
         Slug = slug;
         Color = color;
     }

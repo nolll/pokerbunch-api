@@ -21,7 +21,7 @@ public class PlayerTests(TestFixture fixture) : IntegrationTests(fixture)
         result.Model.Id.Should().NotBeEmpty();
         result.Model.Slug.Should().Be(bunch.Id);
         result.Model.Color.Should().Be("#9e9e9e");
-        result.Model.AvatarUrl.Should().Be("");
+        result.Model.AvatarHash.Should().Be("");
         result.Model.UserId.Should().BeNull();
         result.Model.UserName.Should().BeNull();
     }
@@ -40,7 +40,7 @@ public class PlayerTests(TestFixture fixture) : IntegrationTests(fixture)
         result.Model.Id.Should().NotBeEmpty();
         result.Model.Slug.Should().Be(bunch.Id);
         result.Model.Color.Should().Be("#9e9e9e");
-        result.Model.AvatarUrl.Should().Be("");
+        result.Model.AvatarHash.Should().Be("");
         result.Model.UserId.Should().BeNull();
         result.Model.UserName.Should().BeNull();
     }

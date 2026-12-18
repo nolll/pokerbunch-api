@@ -18,11 +18,11 @@ public class UserDetails(IUserRepository userRepository) : UseCase<UserDetails.R
         var displayName = displayUser.DisplayName;
         var realName = displayUser.RealName;
         var email = displayUser.Email;
-        var avatarUrl = GravatarService.GetAvatarUrl(displayUser.Email);
+        var avatarHash = GravatarService.GetAvatarHash(displayUser.Email);
         var role = displayUser.GlobalRole;
         var canViewAll = request.Auth.CanViewFullUserData || isViewingCurrentUser;
 
-        return Success(new Result(userName, displayName, realName, email, avatarUrl, role, canViewAll));
+        return Success(new Result(userName, displayName, realName, email, avatarHash, role, canViewAll));
     }
     
     public class Request(IAuth auth, string? userName = null)
@@ -36,7 +36,7 @@ public class UserDetails(IUserRepository userRepository) : UseCase<UserDetails.R
         string displayName,
         string realName,
         string email,
-        string avatarUrl,
+        string avatarHash,
         Role role,
         bool canViewAll)
     {
@@ -44,7 +44,7 @@ public class UserDetails(IUserRepository userRepository) : UseCase<UserDetails.R
         public string DisplayName { get; } = displayName;
         public string RealName { get; } = realName;
         public string Email { get; } = email;
-        public string AvatarUrl { get; } = avatarUrl;
+        public string AvatarHash { get; } = avatarHash;
         public Role Role { get; } = role;
         public bool CanViewAll { get; } = canViewAll;
     }

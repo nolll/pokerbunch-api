@@ -28,9 +28,9 @@ public class GetPlayer(
         var canDelete = request.Auth.CanDeletePlayer(player.BunchSlug);
         var cashgames = await cashgameRepository.GetByPlayer(player.Id);
         var hasPlayed = cashgames.Any();
-        var avatarUrl = user != null ? GravatarService.GetAvatarUrl(user.Email) : "";
+        var avatarHash = user != null ? GravatarService.GetAvatarHash(user.Email) : "";
 
-        return Success(new Result(player, user, canDelete, hasPlayed, avatarUrl));
+        return Success(new Result(player, user, canDelete, hasPlayed, avatarHash));
     }
 
     private async Task<Player?> GetPlayerOrNull(string id)
@@ -59,11 +59,11 @@ public class GetPlayer(
         public bool IsUser { get; }
         public string? UserId { get; }
         public string? UserName { get; }
-        public string AvatarUrl { get; }
+        public string AvatarHash { get; }
         public string Slug { get; }
         public string? Color { get; }
 
-        public Result(Player player, User? user, bool canDelete, bool hasPlayed, string avatarUrl)
+        public Result(Player player, User? user, bool canDelete, bool hasPlayed, string avatarHash)
         {
             var isUser = user is not null;
 
@@ -73,7 +73,7 @@ public class GetPlayer(
             IsUser = isUser;
             UserId = user?.Id;
             UserName = user?.UserName ?? null;
-            AvatarUrl = avatarUrl;
+            AvatarHash = avatarHash;
             Color = player.Color;
             Slug = player.BunchSlug;
         }

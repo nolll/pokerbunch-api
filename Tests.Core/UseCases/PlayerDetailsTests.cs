@@ -37,14 +37,14 @@ public class PlayerDetailsTests : TestBase
         result.Success.Should().BeTrue();
         result.Data!.DisplayName.Should().Be(player.DisplayName);
         result.Data!.PlayerId.Should().Be(player.Id);
-        result.Data!.AvatarUrl.Should().Be("");
+        result.Data!.AvatarHash.Should().Be("");
         result.Data!.UserName.Should().BeNull();
         result.Data!.IsUser.Should().BeFalse();
         result.Data!.CanDelete.Should().BeFalse();
     }
 
     [Fact]
-    public async Task PlayerDetails_WithUser_AvatarUrlIsSet()
+    public async Task PlayerDetails_WithUser_AvatarHashIsSet()
     {
         var user = Create.User(email: "email@example.com");
         _userRepository.GetById(user.Id).Returns(user);
@@ -55,8 +55,8 @@ public class PlayerDetailsTests : TestBase
         var request = CreateRequest(playerId: player.Id);
         var result = await Sut.Execute(request);
 
-        const string expected = "https://gravatar.com/avatar/5658ffccee7f0ebfda2b226238b1eb6e?s=100&d=mp";
-        result.Data!.AvatarUrl.Should().Be(expected);
+        const string expected = "5658ffccee7f0ebfda2b226238b1eb6e";
+        result.Data!.AvatarHash.Should().Be(expected);
         result.Data!.UserName.Should().Be(user.UserName);
         result.Data!.IsUser.Should().BeTrue();
     }
