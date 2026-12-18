@@ -4,7 +4,7 @@ using Core.UseCases;
 namespace Api.Models.UserModels;
 
 [method: JsonConstructor]
-public class UserModel(string userName, string displayName, string avatar)
+public class UserModel(string userName, string displayName, string avatarHash)
 {
     [JsonPropertyName("userName")]
     public string UserName { get; } = userName;
@@ -12,14 +12,14 @@ public class UserModel(string userName, string displayName, string avatar)
     [JsonPropertyName("displayName")]
     public string DisplayName { get; } = displayName;
 
-    [JsonPropertyName("avatar")]
-    public string Avatar { get; } = avatar;
+    [JsonPropertyName("avatarHash")]
+    public string AvatarHash { get; } = avatarHash;
 
     public UserModel(UserDetails.Result r)
         : this(r.UserName, r.DisplayName, r.AvatarHash)
     {
         UserName = r.UserName;
         DisplayName = r.DisplayName;
-        Avatar = r.AvatarHash;
+        AvatarHash = r.AvatarHash;
     }
 }

@@ -7,11 +7,11 @@ namespace Api.Models.UserModels;
 public class FullUserModel(
     string userName,
     string displayName,
-    string avatar,
+    string avatarHash,
     string role,
     string realName,
     string email)
-    : UserModel(userName, displayName, avatar)
+    : UserModel(userName, displayName, avatarHash)
 {
     [JsonPropertyName("role")]
     public string Role { get; } = role;
